@@ -5,10 +5,29 @@ const logger = require('../utils/logger');
 const sequelizeOptions = {
     dialect: 'mysql',
     logging: false,
+    pool: {
+        max: 5,
+        min: 0,
+        acquire: 30000,
+        idle: 10000
+    },
+    // Adding retry logic for connection drops
+    retry: {
+        match: [
+            /Connection lost: The server closed the connection/,
+            /SequelizeConnectionError/,
+            /SequelizeConnectionRefusedError/,
+            /SequelizeHostNotFoundError/,
+            /SequelizeHostNotReachableError/,
+            /SequelizeInvalidConnectionError/,
+            /SequelizeConnectionTimedOutError/
+        ],
+        max: 3
+    }
 };
 
 // Railway often requires SSL in production
-if (NODE_ENV === 'production' || DB_URL?.includes('railway')) {
+if (NODE_ENV === 'production' || DB_URL?.includes('rlwy.net') || DB_URL?.includes('railway')) {
     sequelizeOptions.dialectOptions = {
         ssl: {
             rejectUnauthorized: false
@@ -17,6 +36,7 @@ if (NODE_ENV === 'production' || DB_URL?.includes('railway')) {
 }
 
 let sequelize;
+logger.info(`Source: ${DB_URL ? 'URL' : 'Host/User/Pass'}`);
 
 if (DB_URL) {
     sequelize = new Sequelize(DB_URL, sequelizeOptions);
