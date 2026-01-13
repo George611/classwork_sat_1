@@ -31,12 +31,8 @@ const options = {
             schemas: {
                 User: {
                     type: "object",
-                    required: ["name", "email"],
+                    required: ["username", "email", "password"],
                     properties: {
-                        id: {
-                            type: "integer",
-                            example: 1,
-                        },
                         username: {
                             type: "string",
                             example: "George",
