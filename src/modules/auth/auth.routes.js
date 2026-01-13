@@ -41,4 +41,8 @@ router.post("/login", (req, res) => {
     });
 });
 
+router.get("/login", (req, res) => {
+    res.send("Please use POST /api/auth/login with your credentials to receive a token.");
+});
+
 module.exports = router;

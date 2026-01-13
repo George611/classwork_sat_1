@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Auth Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="glass-card">
+        <header>
+            <h1 class="gradient-text">Auth Portal</h1>
+            <p class="subtitle">Connected to Railway Backend</p>
+        </header>
+
+        <section id="login-section">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="george@email.com" value="george@email.com">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" value="123456">
+            </div>
+            <button id="login-btn" class="primary-btn">Login & Acquire Token</button>
+        </section>
+
+        <section id="actions-section" class="hidden">
+            <div class="user-info">
+                <span>Logged in as:</span>
+                <strong id="user-display">---</strong>
+            </div>
+            <div class="button-grid">
+                <button id="public-btn" class="secondary-btn">Test Public API</button>
+                <button id="private-btn" class="secondary-btn">Test Private API</button>
+                <button id="logout-btn" class="outline-btn">Logout</button>
+            </div>
+        </section>
+
+        <footer class="console">
+            <div class="console-header">
+                <span>Response Console</span>
+                <button id="clear-console">Clear</button>
+            </div>
+            <div id="response-output" class="console-body">
+                Waiting for interaction...
+            </div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

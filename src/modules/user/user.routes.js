@@ -3,7 +3,7 @@ const router = express.Router();
 const userController = require('./user.controller');
 const validate = require('../../middlewares/validation.middleware');
 const userValidation = require('./user.validation');
-const authGuard = require('../../middlewares/auth.middleware');
+const authGuard = require('../../middlewares/authGuard');
 
 /**
  * @swagger

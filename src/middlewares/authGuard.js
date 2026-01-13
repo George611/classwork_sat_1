@@ -6,24 +6,29 @@ const { JWT_SECRET } = require('../config/env');
  */
 const authGuard = (req, res, next) => {
     const authHeader = req.headers['authorization'];
-    if (!authHeader) return res.status(401).json({ message: 'No token provided' });
+
+    if (!authHeader) {
+        return res.redirect('/api/auth/login');
+    }
 
     let token;
     if (authHeader.startsWith('Bearer ')) {
         token = authHeader.split(' ')[1];
     } else {
-        token = authHeader; // Fallback if user didn't include "Bearer"
+        token = authHeader;
     }
 
-    if (!token) return res.status(401).json({ message: 'Invalid token' });
+    if (!token) {
+        return res.redirect('/api/auth/login');
+    }
 
     try {
         const decoded = jwt.verify(token, JWT_SECRET);
-        req.user = decoded; // attach user info to request
-        next(); // allow access
+        req.user = decoded;
+        next();
     } catch (err) {
         console.error('[AUTH DEBUG] JWT Verification Failed:', err.message);
-        return res.status(403).json({ message: 'Unauthorized' });
+        return res.redirect('/api/auth/login');
     }
 };
 

@@ -8,8 +8,11 @@ const sequelizeOptions = {
     pool: {
         max: 5,
         min: 0,
-        acquire: 30000,
+        acquire: 60000, // Increased to 60 seconds
         idle: 10000
+    },
+    dialectOptions: {
+        connectTimeout: 60000 // Added 60 second connection timeout
     },
     // Adding retry logic for connection drops
     retry: {
@@ -27,20 +30,28 @@ const sequelizeOptions = {
 };
 
 // Railway often requires SSL in production
-if (NODE_ENV === 'production' || DB_URL?.includes('rlwy.net') || DB_URL?.includes('railway')) {
-    sequelizeOptions.dialectOptions = {
-        ssl: {
-            rejectUnauthorized: false
-        }
+if (
+    NODE_ENV === 'production' ||
+    DB_URL?.includes('rlwy.net') ||
+    DB_URL?.includes('railway') ||
+    DB_HOST?.includes('rlwy.net')
+) {
+    logger.info('Activating SSL for Railway connection...');
+    sequelizeOptions.dialectOptions.ssl = {
+        rejectUnauthorized: false,
     };
 }
+
 
 let sequelize;
 logger.info(`Source: ${DB_URL ? 'URL' : 'Host/User/Pass'}`);
 
 if (DB_URL) {
+    const url = new URL(DB_URL);
+    logger.info(`Connecting to ${url.host}${url.pathname} via URL`);
     sequelize = new Sequelize(DB_URL, sequelizeOptions);
 } else {
+    logger.info(`Connecting to ${DB_HOST}:${DB_PORT}/${DB_NAME} via separate variables`);
     sequelize = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
         ...sequelizeOptions,
         host: DB_HOST,
@@ -50,6 +61,7 @@ if (DB_URL) {
 
 const connectDB = async () => {
     try {
+        logger.info('Attempting to connect to database...');
         await sequelize.authenticate();
         logger.info('Database connected successfully');
 
