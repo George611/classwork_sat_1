@@ -1,0 +1,22 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 5
+      arrivalRate: 1
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: Single request test
+    flow:
+      - get:
+          url: "/api/auth/generate-token"
+          capture:
+            - json: "$.token"
+              as: "token"
+      - log: "Generated Token: {{ token }}"
+      - get:
+          url: "/api/demo/private"
+          headers:
+            Authorization: "Bearer {{ token }}"

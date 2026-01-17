@@ -3,39 +3,31 @@ const router = express.Router();
 const userController = require('./user.controller');
 const validate = require('../../middlewares/validation.middleware');
 const userValidation = require('./user.validation');
-const authGuard = require('../../middlewares/authGuard');
+const guard = require('../../middlewares/guard.middleware');
 
 /**
  * @swagger
  * tags:
  *   name: Users
- *   description: The users managing API
+ *   description: User management API
  */
 
 /**
  * @swagger
  * /users:
  *   get:
- *     summary: Returns the list of all the users
+ *     summary: Get all users
  *     tags: [Users]
  *     security:
- *       - bearerAuth: []
+ *       - BearerAuth: []
  *     responses:
  *       200:
- *         description: The list of the users
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 $ref: '#/components/schemas/User'
- *       401:
- *         description: Unauthorized - Token not provided
- *       403:
- *         description: Forbidden - Invalid token
+ *         description: List of users
  *   post:
  *     summary: Create a new user
  *     tags: [Users]
+ *     security:
+ *       - BearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -44,16 +36,85 @@ const authGuard = require('../../middlewares/authGuard');
  *             $ref: '#/components/schemas/User'
  *     responses:
  *       201:
- *         description: The created user
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/User'
- *       500:
- *         description: Some server error
+ *         description: User created successfully
+ *       400:
+ *         description: Validation error
+ *       409:
+ *         description: Duplicate entry
  */
+router.get('/', guard, userController.getUsers);
+router.post('/', validate(userValidation.createUser), guard, userController.createUser);
 
-router.get('/', authGuard, userController.getUsers);
-router.post('/', validate(userValidation.createUser), userController.createUser);
+/**
+ * @swagger
+ * /users/{id}:
+ *   get:
+ *     summary: Get user by ID
+ *     tags: [Users]
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: User ID
+ *     responses:
+ *       200:
+ *         description: User found
+ *       404:
+ *         description: User not found
+ *   put:
+ *     summary: Update user by ID
+ *     tags: [Users]
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: User ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: User updated
+ *       404:
+ *         description: User not found
+ *   delete:
+ *     summary: Delete user by ID
+ *     tags: [Users]
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: User ID
+ *     responses:
+ *       200:
+ *         description: User deleted
+ *       404:
+ *         description: User not found
+ */
+router.get('/:id', guard, userController.getUserById);
+router.put('/:id', validate(userValidation.updateUser), guard, userController.updateUser);
+router.delete('/:id', guard, userController.deleteUser);
 
 module.exports = router;

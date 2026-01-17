@@ -1,48 +1,40 @@
 const express = require('express');
 const router = express.Router();
-const jwt = require('jsonwebtoken');
-const { JWT_SECRET } = require('../../config/env');
+const authController = require('./auth.controller');
 
 /**
  * @swagger
- * /auth/login:
- *   post:
- *     summary: User login
+ * /auth/token-api:
+ *   get:
+ *     summary: Information about the Token-based API access
  *     tags: [Auth]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required:
- *               - email
- *               - password
- *             properties:
- *               email:
- *                 type: string
- *                 example: george@email.com
- *               password:
- *                 type: string
- *                 example: 123456
+ *     security: []
  *     responses:
  *       200:
- *         description: Login successful
+ *         description: Information returned
  */
-router.post("/login", (req, res) => {
-    const { email } = req.body;
+router.get("/token-api", authController.getTokenInfo);
 
-    // In a real app, verify user credentials here
-
-    const token = jwt.sign({ email }, JWT_SECRET, { expiresIn: '1h' });
-
-    res.json({
-        token,
-    });
-});
-
-router.get("/login", (req, res) => {
-    res.send("Please use POST /api/auth/login with your credentials to receive a token.");
-});
+/**
+ * @swagger
+ * /auth/generate-token:
+ *   get:
+ *     summary: Generate a test token instantly (no password required)
+ *     tags: [Auth]
+ *     security: []
+ *     responses:
+ *       200:
+ *         description: Token generated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 token:
+ *                   type: string
+ */
+router.get("/generate-token", authController.generateToken);
 
 module.exports = router;

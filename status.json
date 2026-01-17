@@ -1,0 +1,258 @@
+﻿{
+  "id": "fdb458a8-ba28-4496-9629-11f415196a17",
+  "name": "Backend_Authentication_1",
+  "deletedAt": null,
+  "workspace": {
+    "name": "george611's Projects"
+  },
+  "environments": {
+    "edges": [
+      {
+        "node": {
+          "id": "08e1abd8-2fc9-48c8-a1c9-6d733e6009ca",
+          "name": "production",
+          "canAccess": true,
+          "deletedAt": null,
+          "serviceInstances": {
+            "edges": [
+              {
+                "node": {
+                  "id": "cb60e768-4a2e-4d76-a85d-6903721f4ce4",
+                  "serviceId": "6636d41e-042b-47b6-9646-2b505b831de7",
+                  "serviceName": "MySQL",
+                  "environmentId": "08e1abd8-2fc9-48c8-a1c9-6d733e6009ca",
+                  "latestDeployment": {
+                    "canRedeploy": true,
+                    "id": "91b3e415-cb7e-445b-a946-65f24ffc0a0d",
+                    "meta": {
+                      "buildOnly": false,
+                      "configFile": "railway.json",
+                      "fileServiceManifest": {
+                        "build": {
+                          "builder": "DOCKERFILE",
+                          "dockerfilePath": "Dockerfile"
+                        },
+                        "deploy": {
+                          "restartPolicyMaxRetries": 10,
+                          "restartPolicyType": "ON_FAILURE",
+                          "startCommand": "node src/server.js"
+                        }
+                      },
+                      "ignoreWatchPatterns": true,
+                      "imageDigest": "sha256:1533c36db12262073b85a79039efd576b13da0a75290f7385f2c5f93e200bbac",
+                      "logsV2": true,
+                      "nixpacksProviders": [
+                        "node"
+                      ],
+                      "propertyFileMapping": {
+                        "build.builder": "$.build.builder",
+                        "build.dockerfilePath": "$.build.dockerfilePath",
+                        "deploy.restartPolicyMaxRetries": "$.deploy.restartPolicyMaxRetries",
+                        "deploy.restartPolicyType": "$.deploy.restartPolicyType",
+                        "deploy.startCommand": "$.deploy.startCommand"
+                      },
+                      "reason": "redeploy",
+                      "rootDirectory": null,
+                      "runtime": "V2",
+                      "serviceManifest": {
+                        "build": {
+                          "buildCommand": null,
+                          "buildEnvironment": null,
+                          "builder": "DOCKERFILE",
+                          "dockerfilePath": "Dockerfile",
+                          "nixpacksConfigPath": null,
+                          "nixpacksPlan": null,
+                          "watchPatterns": []
+                        },
+                        "deploy": {
+                          "cronSchedule": null,
+                          "drainingSeconds": null,
+                          "healthcheckPath": null,
+                          "healthcheckTimeout": null,
+                          "limitOverride": null,
+                          "multiRegionConfig": {
+                            "us-west2": {
+                              "numReplicas": 1
+                            }
+                          },
+                          "numReplicas": 1,
+                          "overlapSeconds": null,
+                          "preDeployCommand": null,
+                          "region": null,
+                          "registryCredentials": null,
+                          "requiredMountPath": "/var/lib/mysql",
+                          "restartPolicyMaxRetries": 10,
+                          "restartPolicyType": "ON_FAILURE",
+                          "runtime": "V2",
+                          "sleepApplication": false,
+                          "startCommand": "node src/server.js",
+                          "useLegacyStacker": false
+                        }
+                      },
+                      "volumeMounts": [
+                        "/var/lib/mysql"
+                      ]
+                    },
+                    "status": "SUCCESS",
+                    "createdAt": "2026-01-13T15:19:21.899Z",
+                    "deploymentStopped": false
+                  },
+                  "source": {
+                    "repo": null,
+                    "image": "mysql:9.4"
+                  },
+                  "domains": {
+                    "serviceDomains": [],
+                    "customDomains": []
+                  },
+                  "cronSchedule": null,
+                  "nextCronRunAt": null,
+                  "startCommand": "npm start"
+                }
+              },
+              {
+                "node": {
+                  "id": "d056ef75-9cec-4f3d-8a90-5d62929d52e6",
+                  "serviceId": "c63efb1f-1950-4976-945b-ffbdcc4de8b3",
+                  "serviceName": "Backend_Authentication",
+                  "environmentId": "08e1abd8-2fc9-48c8-a1c9-6d733e6009ca",
+                  "latestDeployment": {
+                    "canRedeploy": true,
+                    "id": "7cc4c845-6e6e-4863-ba80-6af488089e2b",
+                    "meta": {
+                      "branch": "main",
+                      "buildOnly": false,
+                      "commitAuthor": "",
+                      "commitHash": "e5b53a7862fbedae051a8e9051764f29ce35dde3",
+                      "commitMessage": "fix: resolve CJS/ESM conflict and frontend build delivery",
+                      "fileServiceManifest": {},
+                      "ignoreWatchPatterns": true,
+                      "imageDigest": "sha256:20e001f0202ea21b82d613a472cf657e4bb0810e5233af03f70a6e0fe84a916b",
+                      "isPublicRepoDeploy": true,
+                      "logsV2": true,
+                      "nixpacksProviders": [
+                        "node"
+                      ],
+                      "patchId": "f15192a9-9478-44cc-bd38-50bc32d92cd5",
+                      "propertyFileMapping": {},
+                      "railpackInfo": {
+                        "detectedProviders": [
+                          "node"
+                        ],
+                        "metadata": {
+                          "nodePackageManager": "npm",
+                          "nodeRuntime": "vite",
+                          "providers": "node"
+                        },
+                        "railpackVersion": "0.15.4",
+                        "resolvedPackages": {
+                          "node": {
+                            "requestedVersion": "20.x",
+                            "resolvedVersion": "20.20.0"
+                          }
+                        }
+                      },
+                      "reason": "deploy",
+                      "repo": "George611/Backend_Authentication",
+                      "rootDirectory": null,
+                      "runtime": "V2",
+                      "serviceManifest": {
+                        "build": {
+                          "buildCommand": "npm install --force && npm run build",
+                          "buildEnvironment": null,
+                          "builder": "RAILPACK",
+                          "dockerfilePath": null,
+                          "nixpacksConfigPath": null,
+                          "nixpacksPlan": null,
+                          "watchPatterns": []
+                        },
+                        "deploy": {
+                          "cronSchedule": null,
+                          "drainingSeconds": null,
+                          "healthcheckPath": null,
+                          "healthcheckTimeout": null,
+                          "limitOverride": null,
+                          "multiRegionConfig": {
+                            "us-west2": {
+                              "numReplicas": 1
+                            }
+                          },
+                          "numReplicas": 1,
+                          "overlapSeconds": null,
+                          "preDeployCommand": null,
+                          "region": null,
+                          "registryCredentials": null,
+                          "requiredMountPath": null,
+                          "restartPolicyMaxRetries": 10,
+                          "restartPolicyType": "ON_FAILURE",
+                          "runtime": "V2",
+                          "sleepApplication": false,
+                          "startCommand": "node auth-backend/server.js",
+                          "useLegacyStacker": false
+                        }
+                      },
+                      "volumeMounts": []
+                    },
+                    "status": "SUCCESS",
+                    "createdAt": "2026-01-13T20:40:32.969Z",
+                    "deploymentStopped": false
+                  },
+                  "source": {
+                    "repo": "George611/Backend_Authentication",
+                    "image": null
+                  },
+                  "domains": {
+                    "serviceDomains": [
+                      {
+                        "id": "d5d249a2-ab35-41d7-ad88-39da1634b78d",
+                        "domain": "backendauthentication-production.up.railway.app",
+                        "targetPort": 8080
+                      }
+                    ],
+                    "customDomains": []
+                  },
+                  "cronSchedule": null,
+                  "nextCronRunAt": null,
+                  "startCommand": "node auth-backend/server.js"
+                }
+              }
+            ]
+          },
+          "volumeInstances": {
+            "edges": [
+              {
+                "node": {
+                  "serviceId": "6636d41e-042b-47b6-9646-2b505b831de7",
+                  "mountPath": "/var/lib/mysql",
+                  "environmentId": "08e1abd8-2fc9-48c8-a1c9-6d733e6009ca",
+                  "currentSizeMB": 160.432128,
+                  "sizeMB": 500,
+                  "volume": {
+                    "name": "mysql-volume-XDY3",
+                    "id": "546c4f0e-1df3-4b48-b183-96ab82eb9c3e"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "services": {
+    "edges": [
+      {
+        "node": {
+          "id": "6636d41e-042b-47b6-9646-2b505b831de7",
+          "name": "MySQL"
+        }
+      },
+      {
+        "node": {
+          "id": "c63efb1f-1950-4976-945b-ffbdcc4de8b3",
+          "name": "Backend_Authentication"
+        }
+      }
+    ]
+  }
+}

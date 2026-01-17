@@ -5,28 +5,23 @@ const options = {
         openapi: "3.0.0",
         info: {
             title: "Homework API",
-            version: "1.0.0",
-            description: "API documentation for the Homework Project",
+            version: "2.0.0",
+            description: "A feature-based modular Node.js API with JWT authentication.",
         },
         servers: [
             {
                 url: "http://localhost:3000/api",
-                description: "Development server",
-            },
+                description: "Local Development Server",
+            }
         ],
-        tags: [
-            {
-                name: "Users",
-                description: "The users managing API",
-            },
-        ],
+        security: [{ BearerAuth: [] }],
         components: {
             securitySchemes: {
-                bearerAuth: {
+                BearerAuth: {
                     type: "http",
                     scheme: "bearer",
                     bearerFormat: "JWT",
-                },
+                }
             },
             schemas: {
                 User: {
@@ -49,13 +44,11 @@ const options = {
                 },
             },
         },
-        security: [
-            {
-                bearerAuth: [],
-            },
-        ],
     },
-    apis: ["./src/routes.js", "./src/modules/**/*.js"],
+    apis: [
+        "./src/routes.js",
+        "./src/modules/**/*.js"
+    ],
 };
 
 module.exports = swaggerJSDoc(options);

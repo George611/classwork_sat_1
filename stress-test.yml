@@ -1,0 +1,48 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 10
+      name: "Warm up"
+    - duration: 30
+      arrivalRate: 20
+      name: "Ramp up"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Full CRUD Flow"
+    flow:
+      # 1. Generate JWT token
+      - get:
+          url: "/api/auth/generate-token"
+          capture:
+            - json: "$.token"
+              as: "token"
+      
+      # 2. Create a user
+      - post:
+          url: "/api/users"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          json:
+            username: "user_{{ $randomNumber() }}"
+            email: "user{{ $randomNumber() }}@test.com"
+            password: "password123"
+      
+      # 3. Get all users
+      - get:
+          url: "/api/users"
+          headers:
+            Authorization: "Bearer {{ token }}"
+      
+      # 4. Access protected demo
+      - get:
+          url: "/api/demo/private"
+          headers:
+            Authorization: "Bearer {{ token }}"
+      
+      # 5. Access public demo
+      - get:
+          url: "/api/demo/public"

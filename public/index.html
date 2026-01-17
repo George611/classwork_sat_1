@@ -1,59 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Railway Auth Portal</title>
+    <title>Token API Portal</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
 </head>
-<body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
 
-    <main class="glass-card">
+<body>
+    <div class="container">
         <header>
-            <h1 class="gradient-text">Auth Portal</h1>
-            <p class="subtitle">Connected to Railway Backend</p>
+            <h1>Token API Portal</h1>
+            <p class="subtitle">Securely access our API using authentication tokens</p>
         </header>
 
-        <section id="login-section">
-            <div class="input-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="george@email.com" value="george@email.com">
+        <section id="auth-section" class="glass">
+            <div id="token-display" style="display: none;">
+                <div class="token-box">
+                    <label>Your Active Token:</label>
+                    <code id="active-token-text"></code>
+                </div>
+                <button onclick="clearToken()" class="btn secondary">Logout / Clear Token</button>
             </div>
-            <div class="input-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="••••••••" value="123456">
-            </div>
-            <button id="login-btn" class="primary-btn">Login & Acquire Token</button>
-        </section>
 
-        <section id="actions-section" class="hidden">
-            <div class="user-info">
-                <span>Logged in as:</span>
-                <strong id="user-display">---</strong>
-            </div>
-            <div class="button-grid">
-                <button id="public-btn" class="secondary-btn">Test Public API</button>
-                <button id="private-btn" class="secondary-btn">Test Private API</button>
-                <button id="logout-btn" class="outline-btn">Logout</button>
+            <div id="token-input-section">
+                <h3>Authenticate</h3>
+                <div class="token-actions">
+                    <button id="generate-token-btn" class="btn primary">Generate Test Token</button>
+                    <p class="divider"><span>OR</span></p>
+                    <input type="text" id="manual-token" placeholder="Paste your token here...">
+                    <button id="use-manual-token" class="btn secondary">Use This Token</button>
+                </div>
             </div>
         </section>
 
-        <footer class="console">
-            <div class="console-header">
-                <span>Response Console</span>
-                <button id="clear-console">Clear</button>
+        <section id="tester-section" class="glass">
+            <h2>API Tester</h2>
+            <div class="button-group">
+                <button id="call-public" class="btn">Call Public API</button>
+                <button id="call-private" class="btn">Call Protected API</button>
             </div>
-            <div id="response-output" class="console-body">
-                Waiting for interaction...
-            </div>
-        </footer>
-    </main>
 
+            <div class="log-container">
+                <div class="log-header">
+                    <span>Console Log</span>
+                    <button onclick="clearLogs()">Clear</button>
+                </div>
+                <div id="console-log" class="log-content">
+                    <p class="system">System: Portal Ready. Providing a token enables protected routes.</p>
+                </div>
+            </div>
+        </section>
+    </div>
     <script src="app.js"></script>
 </body>
+
 </html>

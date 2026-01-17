@@ -1,107 +1,111 @@
-// detect if we're running locally or on Railway
-const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:3000/api'
-    : 'https://backendauthentication-production.up.railway.app/api';
-
-const loginSection = document.getElementById('login-section');
-const actionsSection = document.getElementById('actions-section');
-const output = document.getElementById('response-output');
-const userDisplay = document.getElementById('user-display');
-
-let token = localStorage.getItem('jwt_token');
-
-// Initial UI State
-if (token) {
-    showActions();
-}
-
-function log(msg, isError = false) {
-    const time = new Date().toLocaleTimeString();
-    const line = document.createElement('div');
-    line.style.color = isError ? '#ef4444' : '#10b981';
-    line.textContent = `[${time}] ${msg}`;
-    output.appendChild(line);
-    output.scrollTop = output.scrollHeight;
-}
-
-document.getElementById('clear-console').onclick = () => {
-    output.innerHTML = '';
+// Detect environment
+const getBaseUrl = () => {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        return 'http://localhost:3000';
+    }
+    return window.location.origin;
 };
 
-// --- Actions ---
+const API_BASE = getBaseUrl();
+const logEl = document.getElementById('console-log');
+const tokenDisplay = document.getElementById('token-display');
+const tokenInputSection = document.getElementById('token-input-section');
+const activeTokenText = document.getElementById('active-token-text');
 
-document.getElementById('login-btn').onclick = async () => {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
+// Utility for logging
+function log(message, type = 'info') {
+    const p = document.createElement('p');
+    p.className = type;
+    p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+    logEl.prepend(p);
+}
 
-    log(`Attempting login for ${email}...`);
+function clearLogs() {
+    logEl.innerHTML = '';
+}
+
+// Token Management
+function saveToken(token) {
+    localStorage.setItem('auth_token', token);
+    updateUI();
+    log('Token saved and applied to headers.', 'success');
+}
+
+function clearToken() {
+    localStorage.removeItem('auth_token');
+    updateUI();
+    log('Token cleared.', 'info');
+}
+
+function updateUI() {
+    const token = localStorage.getItem('auth_token');
+    if (token) {
+        tokenDisplay.style.display = 'block';
+        tokenInputSection.style.display = 'none';
+        activeTokenText.textContent = token.substring(0, 15) + '...';
+    } else {
+        tokenDisplay.style.display = 'none';
+        tokenInputSection.style.display = 'block';
+        activeTokenText.textContent = '';
+    }
+}
+
+// API Calls
+async function apiCall(endpoint) {
+    const token = localStorage.getItem('auth_token');
+    const headers = { 'Content-Type': 'application/json' };
+
+    // Support two ways: Header and Query Param
+    const url = new URL(`${API_BASE}${endpoint}`);
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`; // standard method
+    }
+
+    log(`Calling: ${endpoint}...`);
 
     try {
-        const res = await fetch(`${API_BASE}/auth/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
+        const response = await fetch(url, { headers });
+        const data = await response.text();
 
-        const data = await res.json();
-
-        if (data.token) {
-            token = data.token;
-            localStorage.setItem('jwt_token', token);
-            log('Login successful! Token acquired.');
-            showActions(email);
+        if (response.status === 200) {
+            log(`Success: ${data}`, 'success');
+        } else if (response.status === 401 || response.status === 403 || response.redirected) {
+            log(`Auth Error (Status ${response.status}): Token invalid or missing.`, 'error');
+            if (response.redirected) log(`Redirected to: ${response.url}`, 'system');
         } else {
-            log(`Login failed: ${data.message || 'Unknown error'}`, true);
+            log(`Error: Status ${response.status}`, 'error');
         }
     } catch (err) {
-        log(`Network error: ${err.message}`, true);
+        log(`Network/Server Error: ${err.message}`, 'error');
     }
-};
+}
 
-document.getElementById('public-btn').onclick = async () => {
-    log('Calling Public API (/demo/public)...');
+// Event Listeners
+document.getElementById('generate-token-btn').addEventListener('click', async () => {
+    log('Requesting new test token...');
     try {
-        const res = await fetch(`${API_BASE}/demo/public`);
-        const text = await res.text();
-        log(`Response: "${text}"`);
-    } catch (err) {
-        log(`Error: ${err.message}`, true);
-    }
-};
-
-document.getElementById('private-btn').onclick = async () => {
-    log('Calling Private API (/demo/private)...');
-    try {
-        const res = await fetch(`${API_BASE}/demo/private`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
-
-        // Check for redirect (the backend sends a redirect if unauthorized)
-        if (res.redirected) {
-            log('Private access denied! Redirected to login.', true);
-            logout();
-            return;
+        const res = await fetch(`${API_BASE}/api/auth/generate-token`);
+        const data = await res.json();
+        if (data.token) {
+            saveToken(data.token);
         }
-
-        const text = await res.text();
-        log(`Response: "${text}"`);
     } catch (err) {
-        log(`Error: ${err.message}`, true);
+        log('Failed to generate token: ' + err.message, 'error');
     }
-};
+});
 
-document.getElementById('logout-btn').onclick = logout;
+document.getElementById('use-manual-token').addEventListener('click', () => {
+    const token = document.getElementById('manual-token').value.trim();
+    if (token) {
+        saveToken(token);
+    } else {
+        log('Error: Please paste a valid token first.', 'error');
+    }
+});
 
-function logout() {
-    localStorage.removeItem('jwt_token');
-    token = null;
-    loginSection.classList.remove('hidden');
-    actionsSection.classList.add('hidden');
-    log('Logged out. Token cleared.');
-}
+document.getElementById('call-public').addEventListener('click', () => apiCall('/api/demo/public'));
+document.getElementById('call-private').addEventListener('click', () => apiCall('/api/demo/private'));
 
-function showActions(email = 'User') {
-    loginSection.classList.add('hidden');
-    actionsSection.classList.remove('hidden');
-    userDisplay.textContent = email;
-}
+// Initialize
+updateUI();
+log('Portal connected to ' + API_BASE, 'system');
